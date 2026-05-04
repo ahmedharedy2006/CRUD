@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding for proper text rendering -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles Management - HR Data Studio</title>
+    <!-- Link to the main stylesheet for layout and design -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>HR Data Studio - Roles</h1>
+        <!-- Return back to the dashboard -->
+        <a href="index.html" class="button">Back to Dashboard</a>
+    </header>
+    
+    <main>
+        <section class="controls" style="justify-content: space-between;">
+            <!-- Form to add new roles -->
+            <form id="addRoleForm" style="display: flex; gap: 10px; align-items: center; margin: 0;">
+                <input type="text" id="newRoleInput" placeholder="New Role Name..." required style="margin: 0; min-width: 250px;">
+                <button type="submit" class="button-primary" style="margin: 0;">Add Role</button>
+            </form>
+        </section>
+
+        <!-- Main table to display the list of available roles -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Role Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <!-- Empty table body; rows will be populated dynamically from localStorage via roles.js -->
+            <tbody id="rolesTableBody">
+                <!-- Role rows will be generated dynamically by roles.js here -->
+            </tbody>
+        </table>
+    </main>
+
+    <!-- Import JavaScript modules for logic -->
+    <!-- storage.js manages fetching and saving to the browser's localStorage -->
+    <script src="js/storage.js"></script>
+    <!-- auth.js ensures the user is logged in, and manages logout logic -->
+    <script src="js/auth.js"></script>
+    <!-- roles.js controls painting the role table rows and handling additions/deletions -->
+    <script src="js/roles.js"></script>
+</body>
+</html>

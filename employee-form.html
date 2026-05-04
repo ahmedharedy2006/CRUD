@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding for accurate HTML document parsing -->
+    <meta charset="UTF-8">
+    <title>Employee Form - HR Data Studio</title>
+    <!-- Main styles for the entire app, targeting forms and alignments -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top-level navigation bar -->
+    <header>
+        <!-- Dynamic title; JS will change this to 'Edit Employee' if editing -->
+        <h1 id="formTitle">Add Employee</h1>
+        <!-- Escape hatch to abandon the form and return to the list view -->
+        <a href="index.html" class="button">Back to Dashboard</a>
+    </header>
+
+    <main>
+        <!-- Container card that constraints the form's maximum width visually -->
+        <div class="form-container">
+            <!-- Form for inserting new / updating existing employee data -->
+            <form id="empForm">
+                <!-- Important hidden input to track a pre-existing employee ID to update instead of insert -->
+                <input type="hidden" id="empId" value="">
+                
+                <!-- Group wrapper for Name Input -->
+                <div>
+                    <label>Name</label>
+                    <!-- Input must be filled to fulfill forms native HTML5 validation -->
+                    <input type="text" id="name" required>
+                </div>
+                
+                <!-- Group wrapper for Email Input -->
+                <div>
+                    <label>Email</label>
+                    <!-- Setting type="email" ensures built-in HTML5 email pattern checking -->
+                    <input type="email" id="email" required>
+                </div>
+                
+                <!-- Group wrapper for Job Role Selection -->
+                <div>
+                    <label>Role</label>
+                    <!-- Dropdown structure bounding the user input to dynamic roles -->
+                    <select id="role" required>
+                        <option value="">Select Role</option>
+                        <!-- Role options will be dynamically populated here -->
+                    </select>
+                </div>
+                
+                <!-- Group wrapper for Compensation amount -->
+                <div>
+                    <label>Salary</label>
+                    <!-- Type "number" presents proper mobile keyboards and prevents string entries -->
+                    <input type="number" id="salary" required>
+                </div>
+                
+                <!-- Complete the transaction by invoking the submit event handler -->
+                <button type="submit" class="button-primary">Save</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Inclusion of requisite javascript files -->
+    <!-- LocalStorage wrapper functions needed to store the employee array -->
+    <script src="js/storage.js"></script>
+    <!-- Used primarily on this page for the authentication guard script preventing unauthenticated access -->
+    <script src="js/auth.js"></script>
+    <!-- Contains the logic to interpret whether this is an Insert or Update operation and process it -->
+    <script src="js/employee-form.js"></script>
+</body>
+</html>

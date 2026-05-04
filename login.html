@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding to correctly support special characters -->
+    <meta charset="UTF-8">
+    <title>Login - HR Data Studio</title>
+    <!-- Include the main stylesheet for applying styles to this authentication page -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- Apply a specific CSS class to center the card on the screen -->
+<body class="auth-page">
+    <!-- Container wrapping the main authentication form -->
+    <div class="auth-container">
+        <h2>Login</h2>
+        <!-- Form to handle the login mechanism -->
+        <form id="loginForm">
+            <!-- Username grouping element -->
+            <div>
+                <label>Username</label>
+                <!-- Required input for the user's username -->
+                <input type="text" name="username" required>
+            </div>
+            <!-- Password grouping element -->
+            <div>
+                <label>Password</label>
+                <!-- Required password input that hides characters while typing -->
+                <input type="password" name="password" required>
+            </div>
+            <!-- Submission button; intercepted by the JS submit listener in auth.js -->
+            <button type="submit" class="button-primary">Login</button>
+        </form>
+        <!-- Fallback link to direct net-new users to the registration page -->
+        <p>Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+
+    <!-- Import JavaScript modules for logic -->
+    <!-- storage.js contains the helper functions necessary to check the user database -->
+    <script src="js/storage.js"></script>
+    <!-- auth.js implements the login logic and credential matching against localStorage -->
+    <script src="js/auth.js"></script>
+</body>
+</html>

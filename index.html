@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding for proper text rendering -->
+    <meta charset="UTF-8">
+    <!-- Viewport settings to ensure responsiveness on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Data Studio</title>
+    <!-- Link to the main stylesheet for layout and design -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top header bar containing the main application title and logout button -->
+    <header>
+        <h1>HR Data Studio</h1>
+        <!-- Navigation to Management sections -->
+        <nav style="display: flex; gap: 15px; align-items: center;">
+            <a href="roles.html" class="button">Manage Roles</a>
+            <!-- Logout button that is hooked up via event listeners in auth.js -->
+            <button id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Top section with filtering and action controls -->
+        <section class="controls">
+            <!-- Text input field to filter employees dynamically by their name or email -->
+            <input type="text" id="filterInput" placeholder="Filter by Name/Email...">
+            <!-- Dropdown menu to filter employees based on their assigned role -->
+            <select id="roleFilter">
+                <option value="">All Roles</option>
+                <!-- Role options will be dynamically populated by hr.js -->
+            </select>
+            <!-- Navigation link to the employee creation form -->
+            <a href="employee-form.html" class="button button-primary">Add New Employee</a>
+        </section>
+
+        <!-- Main table to display the list of registered employees -->
+        <table>
+            <!-- Table headers defining the data columns -->
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <!-- Empty table body; rows will be populated dynamically from localStorage via hr.js -->
+            <tbody id="employeeTableBody">
+                <!-- Employee rows will be generated dynamically by hr.js here -->
+            </tbody>
+        </table>
+    </main>
+
+    <!-- Import JavaScript modules for logic -->
+    <!-- storage.js manages fetching and saving to the browser's localStorage -->
+    <script src="js/storage.js"></script>
+    <!-- auth.js ensures the user is logged in, and manages logout logic -->
+    <script src="js/auth.js"></script>
+    <!-- hr.js controls painting the table rows and attaching table actions -->
+    <script src="js/hr.js"></script>
+</body>
+</html>

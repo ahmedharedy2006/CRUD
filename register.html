@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding setting -->
+    <meta charset="UTF-8">
+    <title>Register - HR Data Studio</title>
+    <!-- Common stylesheet inclusion -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- auth-page class applies a full-height flexbox to vertically and horizontally center the content -->
+<body class="auth-page">
+    <!-- Card container for the registration interface -->
+    <div class="auth-container">
+        <h2>Register</h2>
+        <!-- Registration form; handled by JS to prevent page reload on submit -->
+        <form id="registerForm">
+            <!-- Username input section -->
+            <div>
+                <label>Username</label>
+                <!-- Setting the field as required prevents submission of empty data -->
+                <input type="text" name="username" required>
+            </div>
+            <!-- Password input section -->
+            <div>
+                <label>Password</label>
+                <!-- Secure password field that masks keystrokes -->
+                <input type="password" name="password" required>
+            </div>
+            <!-- Action button for submitting new user credentials -->
+            <button type="submit" class="button-primary">Register</button>
+        </form>
+        <!-- Link to jump to login if the user realizes they already have an account -->
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+
+    <!-- Required Scripts -->
+    <!-- Contains the lowest-level local storage methods like read/write users -->
+    <script src="js/storage.js"></script>
+    <!-- Holds the javascript listener for intercepts the registerForm submission -->
+    <script src="js/auth.js"></script>
+</body>
+</html>

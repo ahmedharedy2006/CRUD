@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Ensures proper character rendering -->
+    <meta charset="UTF-8">
+    <title>Employee Details - HR Data Studio</title>
+    <!-- Attaches standard design layout, colors, and margins -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top-level navigation bar for the view -->
+    <header>
+        <h1>Employee Details</h1>
+        <!-- Link to easily return to the full table list without using browser back -->
+        <a href="index.html" class="button">Back to Dashboard</a>
+    </header>
+
+    <main>
+        <!-- Re-use of the form-container design component to present a centered card -->
+        <!-- The detailsContainer ID acts as the mount point for the dynamically generated HTML coming from our javascript -->
+        <div class="form-container" id="detailsContainer">
+            <!-- Details will be injected here during DOMContentLoaded by employee-details.js -->
+        </div>
+    </main>
+
+    <!-- Inclusion of supporting javascript frameworks -->
+    <!-- Base layer accessing the localStorage -->
+    <script src="js/storage.js"></script>
+    <!-- Script that will redirect unauthenticated users back to login.html immediately -->
+    <script src="js/auth.js"></script>
+    <!-- Script holding the logic to scrape the URL ID parameter and paint the properties safely -->
+    <script src="js/employee-details.js"></script>
+</body>
+</html>
